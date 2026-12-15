@@ -52,58 +52,62 @@
       <figure class="demo">
         <div class="demo-parts">
           <form class="cms">
-            <h2>Game content</h2>
+            <h2>Golf game content</h2>
             <fieldset>
-              <legend>Event</legend>
+              <legend>Course</legend>
               <div class="choices">
-                <label><input type="radio" name="event" value="treasure" checked>Treasure Cove</label>
-                <label><input type="radio" name="event" value="ice">Frozen Peak</label>
-                <label><input type="radio" name="event" value="lava">Lava Climb</label>
+                <label><input type="radio" name="course" value="seaside" checked>Seaside Links</label>
+                <label><input type="radio" name="course" value="desert">Desert Dunes</label>
+                <label><input type="radio" name="course" value="alpine">Alpine Green</label>
               </div>
             </fieldset>
             <div class="row">
-              <span class="label">Reward</span>
+              <span class="label">Prize</span>
               <span class="stepper">
-                <button type="button" data-step="-50" aria-label="Lower the reward">−</button>
-                <output aria-label="Reward">200</output>
-                <button type="button" data-step="50" aria-label="Raise the reward">+</button>
+                <button type="button" data-step="-50" aria-label="Lower the prize">−</button>
+                <output aria-label="Prize">200</output>
+                <button type="button" data-step="50" aria-label="Raise the prize">+</button>
               </span>
             </div>
             <button class="publish" disabled>Live in game</button>
           </form>
 
           <div class="game">
-            <svg viewBox="0 0 234 468" role="img" aria-label="A phone showing the published game event">
+            <svg viewBox="0 0 234 468" role="img" aria-label="A phone showing a golf hole on the published course">
               <rect data-part="sky" width="234" height="468" fill="#8fdcf2"/>
-              <circle data-part="sun" cx="176" cy="150" r="34" fill="#fff3b8"/>
-              <path data-part="far" d="M0 268 46 206q8-9 16 0l34 42 40-66q9-13 18 0l80 104v182H0z" fill="#5bb9cf"/>
-              <path data-part="near" d="M0 312q60-44 122-18t112-6v180H0z" fill="#f5cf7a"/>
-              <path data-part="ground" d="M0 384q70-26 130-8t104-4v96H0z" fill="#e0a94e"/>
-              <g data-prop="treasure">
-                <ellipse cx="117" cy="372" rx="62" ry="9" fill="#b97f2e"/>
-                <path d="M64 318h106v42q0 8-8 8H72q-8 0-8-8z" fill="#8a4b24"/>
-                <path d="M130 318h40v42q0 8-8 8h-32z" fill="#6f3a1a"/>
-                <path d="M70 318q4-16 14-12 4-14 18-6 8-12 20-2 12-10 20 4 16-6 20 16z" fill="#ffd02e"/>
-                <path d="M64 306q0-44 34-44h38q34 0 34 44l-8-14q-4-12-18-12H90q-14 0-18 12z" fill="#a65d2e"/>
-                <path d="M58 314h118v10H58z" fill="#f2b632"/><rect x="106" y="310" width="22" height="26" rx="4" fill="#ffe27a"/><circle cx="117" cy="321" r="4" fill="#6f3a1a"/>
+              <circle data-part="sun" cx="178" cy="142" r="30" fill="#fff3b8"/>
+              <g data-prop="seaside">
+                <path d="M0 226h234v90H0z" fill="#2f9fc4"/><path d="M0 226h234v14H0z" fill="#57b9d6"/>
+                <path d="M60 190v36H34z" fill="#fff"/><path d="M64 198v28h18z" fill="#f2efe4"/><path d="M30 230h58l-9 12H39z" fill="#e8402a"/>
+                <path d="M162 226q22-30 46-22 14 4 26-6v60h-72z" fill="#4c9a72"/>
               </g>
-              <g data-prop="ice" style="display:none">
-                <ellipse cx="117" cy="374" rx="66" ry="9" fill="#a9c0e8"/>
-                <path d="m117 236 58 134H59z" fill="#8fb4f5"/><path d="m117 236 58 134h-48l-14-60z" fill="#6790dc"/>
-                <path d="m117 236 24 56-14-6-9 14-12-12-13 8z" fill="#fff"/>
-                <path d="M117 238v-34" stroke="#1a1712" stroke-width="4" stroke-linecap="round"/><path d="M119 205q14-8 28 2-12 4-28 18z" fill="#e8402a"/>
-                <g fill="#fff"><circle cx="34" cy="176" r="4"/><circle cx="72" cy="214" r="3"/><circle cx="204" cy="222" r="4"/><circle cx="188" cy="296" r="3"/><circle cx="30" cy="268" r="3"/></g>
+              <g data-prop="desert" style="display:none">
+                <path d="M0 214h22l8-34h46l8 34h22l10 92H0z" fill="#d8744a"/><path d="M58 180h18l8 34h22l10 92H62z" fill="#bd5b38"/>
+                <path d="M128 240l12-42h52l10 30h32v80H128z" fill="#e08c5a"/>
               </g>
-              <g data-prop="lava" style="display:none">
-                <path d="M94 258h46l44 116H50z" fill="#6b2740"/><path d="M122 258h18l44 116h-48z" fill="#4c1a33"/>
-                <path d="M94 258q10 10 23 8t23-8l12 32q-10 10-14-4-5 34-12 22-4-26-10-14-2 44-12 34-6-10-6-34-8 14-16-2z" fill="#ff6a2b"/>
-                <path d="M106 264q11 5 24-1l4 12q-8 4-12-2-4 24-10 12-4-10-8-8z" fill="#ffd02e"/>
-                <g fill="#ff9a3d"><circle cx="98" cy="232" r="6"/><circle cx="130" cy="222" r="8"/><circle cx="150" cy="240" r="4"/><circle cx="112" cy="204" r="4"/></g>
+              <g data-prop="alpine" style="display:none">
+                <path d="M-20 310 62 178l80 132z" fill="#7fa4e6"/><path d="m62 178 80 132H84l-8-70z" fill="#6288d0"/><path d="m62 178 26 43-13-5-12 13-12-12-15 4z" fill="#fff"/>
+                <path d="M104 310l70-104 80 104z" fill="#93b4ee"/><path d="m174 206 80 104h-62z" fill="#7598dd"/><path d="m174 206 27 35-14-3-12 11-11-10-13 2z" fill="#fff"/>
               </g>
-              <text data-part="title" x="117" y="82" text-anchor="middle" font-size="27" letter-spacing="-.5" fill="#1a1712">Treasure Cove</text>
+              <path data-part="near" d="M0 290q54-34 118-14t116-10v202H0z" fill="#4da53a"/>
+              <g data-prop="desert" style="display:none" fill="none" stroke="#3d7a45" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M34 318v-62M34 296H16v-18M34 286h17v-16"/>
+              </g>
+              <g data-prop="alpine" style="display:none">
+                <path d="M32 230 54 276H44l16 34H4l16-34H10z" fill="#1f5d46"/><path d="m32 230 22 46H44l16 34H32z" fill="#174a37"/>
+                <path d="m74 254 15 31h-7l11 23H55l11-23h-7z" fill="#2a6f54"/>
+              </g>
+              <path data-part="fairway" d="M0 338q66-42 136-34 54 6 98-12v176H0z" fill="#6cc04a"/>
+              <ellipse data-part="green" cx="156" cy="334" rx="66" ry="19" fill="#a2e070"/>
+              <path data-part="sand" d="M22 362q10-16 34-11t30 12q-4 13-30 11t-34-12z" fill="#f7e3a8"/>
+              <ellipse cx="168" cy="332" rx="8" ry="3" fill="#1a1712"/>
+              <path d="M168 332V236" stroke="#1a1712" stroke-width="3.500" stroke-linecap="round"/>
+              <path d="M170 238q20-7 38 8-20 4-38 18z" fill="#e8402a"/>
+              <circle data-part="ball" cx="142" cy="334" r="5.500" fill="#fff" stroke="#1a1712" stroke-width="1.500"/>
+              <text data-part="title" x="117" y="82" text-anchor="middle" font-size="27" letter-spacing="-.3" fill="#1a1712">Seaside Links</text>
               <rect x="62" y="396" width="110" height="46" rx="23" fill="#1a1712"/>
               <circle cx="88" cy="419" r="12" fill="#ffd02e"/><circle cx="88" cy="419" r="7.500" fill="none" stroke="#c98f0a" stroke-width="2"/>
-              <text data-part="reward" x="126" y="426" text-anchor="middle" font-size="21" fill="#fff">200</text>
+              <text data-part="prize" x="126" y="426" text-anchor="middle" font-size="21" fill="#fff">200</text>
             </svg>
           </div>
         </div>

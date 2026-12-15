@@ -1,47 +1,59 @@
-// The toy CMS in the hero: edit the content, publish it, and the game updates.
+// The toy golf CMS in the hero: edit the content, publish it, and the game updates.
 
 const form = document.querySelector('.cms');
 const game = document.querySelector('.game');
-const reward = form.querySelector('output');
+const prize = form.querySelector('output');
 const publish = form.querySelector('.publish');
 
-const EVENTS = {
-  treasure: { title: 'Treasure Cove', sky: '#8fdcf2', sun: '#fff3b8', far: '#5bb9cf', near: '#f5cf7a', ground: '#e0a94e', ink: '#1a1712' },
-  ice: { title: 'Frozen Peak', sky: '#b9d3ff', sun: '#ffffff', far: '#7fa4e6', near: '#f4f8ff', ground: '#cddcf7', ink: '#1a1712' },
-  lava: { title: 'Lava Climb', sky: '#54213f', sun: '#ff9a3d', far: '#7c2d4a', near: '#3a1730', ground: '#ff6a2b', ink: '#ffffff' },
+const COURSES = {
+  seaside: { title: 'Seaside Links', sky: '#8fdcf2', sun: '#fff3b8', near: '#4da53a', fairway: '#6cc04a', green: '#a2e070', sand: '#f7e3a8' },
+  desert: { title: 'Desert Dunes', sky: '#ffd09a', sun: '#fff4d6', near: '#eeb067', fairway: '#86bd4d', green: '#b5e070', sand: '#fbe3b0' },
+  alpine: { title: 'Alpine Green', sky: '#c3daff', sun: '#ffffff', near: '#3f8a63', fairway: '#58b06a', green: '#97e094', sand: '#f3e6bf' },
 };
 
-let draft = { event: 'treasure', reward: 200 };
+let draft = { course: 'seaside', prize: 200 };
 let live = { ...draft };
 
 const part = (name) => game.querySelector(`[data-part="${name}"]`);
 
 function drawGame() {
-  const event = EVENTS[live.event];
-  for (const name of ['sky', 'sun', 'far', 'near', 'ground']) part(name).setAttribute('fill', event[name]);
+  const course = COURSES[live.course];
+  for (const name of ['sky', 'sun', 'near', 'fairway', 'green', 'sand']) part(name).setAttribute('fill', course[name]);
   for (const prop of game.querySelectorAll('[data-prop]')) {
-    prop.style.display = prop.dataset.prop === live.event ? '' : 'none';
+    prop.style.display = prop.dataset.prop === live.course ? '' : 'none';
   }
-  part('title').textContent = event.title;
-  part('title').setAttribute('fill', event.ink);
-  part('reward').textContent = live.reward;
+  part('title').textContent = course.title;
+  part('prize').textContent = live.prize;
 }
 
 function drawForm() {
-  reward.textContent = draft.reward;
-  const changed = draft.event !== live.event || draft.reward !== live.reward;
+  prize.textContent = draft.prize;
+  const changed = draft.course !== live.course || draft.prize !== live.prize;
   publish.disabled = !changed;
   publish.textContent = changed ? 'Publish to game' : 'Live in game';
 }
 
+// The ball flies in from the bottom left and lands beside the hole.
+function hitBall() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const frames = [];
+  for (let i = 0; i <= 20; i++) {
+    const left = 1 - i / 20;
+    const x = -120 * left;
+    const y = 50 * left - 4 * 150 * left * (1 - left);
+    frames.push({ transform: `translate(${x}px, ${y}px)` });
+  }
+  part('ball').animate(frames, { duration: 1000, easing: 'ease-out' });
+}
+
 form.addEventListener('change', (event) => {
-  if (event.target.name === 'event') draft.event = event.target.value;
+  if (event.target.name === 'course') draft.course = event.target.value;
   drawForm();
 });
 
 for (const button of form.querySelectorAll('[data-step]')) {
   button.addEventListener('click', () => {
-    draft.reward = Math.min(950, Math.max(50, draft.reward + Number(button.dataset.step)));
+    draft.prize = Math.min(950, Math.max(50, draft.prize + Number(button.dataset.step)));
     drawForm();
   });
 }
@@ -51,9 +63,7 @@ form.addEventListener('submit', (event) => {
   live = { ...draft };
   drawGame();
   drawForm();
-  game.classList.remove('updated');
-  void game.offsetWidth; // restart the animation
-  game.classList.add('updated');
+  hitBall();
 });
 
 form.reset();
