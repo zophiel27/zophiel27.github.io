@@ -20,10 +20,27 @@ function drawGame() {
   const course = COURSES[live.course];
   for (const name of ['sky', 'sun', 'near', 'fairway', 'green', 'sand']) part(name).setAttribute('fill', course[name]);
   for (const prop of game.querySelectorAll('[data-prop]')) {
-    prop.style.display = prop.dataset.prop === live.course ? '' : 'none';
+    prop.classList.toggle('away', prop.dataset.prop !== live.course);
   }
   part('title').textContent = course.title;
-  part('prize').textContent = live.prize;
+  countTo(live.prize);
+}
+
+// Rolls the prize on the phone up or down to its new value.
+const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+let shown = live.prize;
+let counting = 0;
+function countTo(target) {
+  cancelAnimationFrame(counting);
+  const from = shown;
+  const began = performance.now();
+  const step = (now) => {
+    const t = still.matches ? 1 : Math.min(Math.max((now - began) / 600, 0), 1);
+    shown = Math.round(from + (target - from) * (1 - (1 - t) ** 3));
+    part('prize').textContent = shown;
+    if (t < 1) counting = requestAnimationFrame(step);
+  };
+  step(began);
 }
 
 function drawForm() {
@@ -34,8 +51,8 @@ function drawForm() {
 }
 
 // The ball flies in from the bottom left and lands beside the hole.
-function hitBall() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+function hitBall(delay = 0) {
+  if (still.matches) return;
   const frames = [];
   for (let i = 0; i <= 20; i++) {
     const left = 1 - i / 20;
@@ -43,7 +60,7 @@ function hitBall() {
     const y = 50 * left - 4 * 150 * left * (1 - left);
     frames.push({ transform: `translate(${x}px, ${y}px)` });
   }
-  part('ball').animate(frames, { duration: 1000, easing: 'ease-out' });
+  part('ball').animate(frames, { duration: 1100, delay, fill: 'backwards', easing: 'cubic-bezier(0.3, 0.5, 0.4, 1)' });
 }
 
 form.addEventListener('change', (event) => {
@@ -64,8 +81,15 @@ form.addEventListener('submit', (event) => {
   drawGame();
   drawForm();
   hitBall();
+  if (!still.matches) {
+    game.animate(
+      [{ transform: 'none' }, { transform: 'scale(1.035) rotate(1deg)' }, { transform: 'none' }],
+      { duration: 500, easing: 'ease-in-out' },
+    );
+  }
 });
 
 form.reset();
 drawGame();
 drawForm();
+hitBall(900);

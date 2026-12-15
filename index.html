@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/cms.js" type="module"></script>
   <script src="assets/js/gallery.js" type="module"></script>
+  <script src="assets/js/motion.js" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to work experience</a>
@@ -76,24 +77,27 @@
             <svg viewBox="0 0 234 468" role="img" aria-label="A phone showing a golf hole on the published course">
               <rect data-part="sky" width="234" height="468" fill="#8fdcf2"/>
               <circle data-part="sun" cx="178" cy="142" r="30" fill="#fff3b8"/>
+              <g class="clouds" fill="#fff" opacity=".75">
+                <path d="M22 142a10 10 0 0 1 12-12 15 15 0 0 1 28 2 9 9 0 0 1 6 10z"/><path d="M106 178a7 7 0 0 1 9-8 11 11 0 0 1 20 1 7 7 0 0 1 5 7z"/>
+              </g>
               <g data-prop="seaside">
                 <path d="M0 226h234v90H0z" fill="#2f9fc4"/><path d="M0 226h234v14H0z" fill="#57b9d6"/>
-                <path d="M60 190v36H34z" fill="#fff"/><path d="M64 198v28h18z" fill="#f2efe4"/><path d="M30 230h58l-9 12H39z" fill="#e8402a"/>
+                <g class="boat"><path d="M60 190v36H34z" fill="#fff"/><path d="M64 198v28h18z" fill="#f2efe4"/><path d="M30 230h58l-9 12H39z" fill="#e8402a"/></g>
                 <path d="M162 226q22-30 46-22 14 4 26-6v60h-72z" fill="#4c9a72"/>
               </g>
-              <g data-prop="desert" style="display:none">
+              <g data-prop="desert" class="away">
                 <path d="M0 214h22l8-34h46l8 34h22l10 92H0z" fill="#d8744a"/><path d="M58 180h18l8 34h22l10 92H62z" fill="#bd5b38"/>
                 <path d="M128 240l12-42h52l10 30h32v80H128z" fill="#e08c5a"/>
               </g>
-              <g data-prop="alpine" style="display:none">
+              <g data-prop="alpine" class="away">
                 <path d="M-20 310 62 178l80 132z" fill="#7fa4e6"/><path d="m62 178 80 132H84l-8-70z" fill="#6288d0"/><path d="m62 178 26 43-13-5-12 13-12-12-15 4z" fill="#fff"/>
                 <path d="M104 310l70-104 80 104z" fill="#93b4ee"/><path d="m174 206 80 104h-62z" fill="#7598dd"/><path d="m174 206 27 35-14-3-12 11-11-10-13 2z" fill="#fff"/>
               </g>
               <path data-part="near" d="M0 290q54-34 118-14t116-10v202H0z" fill="#4da53a"/>
-              <g data-prop="desert" style="display:none" fill="none" stroke="#3d7a45" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+              <g data-prop="desert" class="away" fill="none" stroke="#3d7a45" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M34 318v-62M34 296H16v-18M34 286h17v-16"/>
               </g>
-              <g data-prop="alpine" style="display:none">
+              <g data-prop="alpine" class="away">
                 <path d="M32 230 54 276H44l16 34H4l16-34H10z" fill="#1f5d46"/><path d="m32 230 22 46H44l16 34H32z" fill="#174a37"/>
                 <path d="m74 254 15 31h-7l11 23H55l11-23h-7z" fill="#2a6f54"/>
               </g>
@@ -102,7 +106,7 @@
               <path data-part="sand" d="M22 362q10-16 34-11t30 12q-4 13-30 11t-34-12z" fill="#f7e3a8"/>
               <ellipse cx="168" cy="332" rx="8" ry="3" fill="#1a1712"/>
               <path d="M168 332V236" stroke="#1a1712" stroke-width="3.500" stroke-linecap="round"/>
-              <path d="M170 238q20-7 38 8-20 4-38 18z" fill="#e8402a"/>
+              <path class="flag" d="M170 238q20-7 38 8-20 4-38 18z" fill="#e8402a"/>
               <circle data-part="ball" cx="142" cy="334" r="5.500" fill="#fff" stroke="#1a1712" stroke-width="1.500"/>
               <text data-part="title" x="117" y="82" text-anchor="middle" font-size="27" letter-spacing="-.3" fill="#1a1712">Seaside Links</text>
               <rect x="62" y="396" width="110" height="46" rx="23" fill="#1a1712"/>
@@ -156,7 +160,7 @@
 
       <article class="job">
         <div>
-          <h3>AI &amp; Software Engineering Intern</h3>
+          <h3>Software Engineering Intern</h3>
           <p>Vision Architech</p>
           <p class="soft">July to September 2024</p>
         </div>
@@ -164,57 +168,71 @@
       </article>
     </section>
 
-    <section class="band life" id="projects">
+    <section class="band projects" id="projects">
       <h2>Projects</h2>
-      <article class="about">
-        <div>
-          <h3>LifeSync 2.0</h3>
-          <p class="soft">Started at FAST NUCES in 2024, redesigned in 2026</p>
-        </div>
-        <div>
-          <p>An Android app that keeps tasks, budget and a journal in one place. Version 2.0 is a complete redesign with a home dashboard, spending analytics, live sync, home-screen widgets and a journal lock. The release build also shrank from 25 MB to 4 MB.</p>
-          <p>I built the original in a team of two, with Google sign-in and a Python backend for AI recommendations.</p>
-          <p class="tech">Java, Material 3, Firebase Authentication, Cloud Firestore, Python, scikit-learn</p>
-          <a class="source" href="https://github.com/Rafay-Chohan/LifeSync" target="_blank" rel="noopener">LifeSync on GitHub</a>
-        </div>
-      </article>
-      <div class="phones">
-        <a href="assets/images/projects/lifesync-1.webp"><img src="assets/images/projects/lifesync-1.webp" width="405" height="900" loading="lazy" alt="LifeSync 2.0 home screen with monthly spending and today’s tasks"></a>
-        <a href="assets/images/projects/lifesync-2.webp"><img src="assets/images/projects/lifesync-2.webp" width="405" height="900" loading="lazy" alt="LifeSync 2.0 budget with income, spending and expenses by day"></a>
-        <a href="assets/images/projects/lifesync-3.webp"><img src="assets/images/projects/lifesync-3.webp" width="405" height="900" loading="lazy" alt="LifeSync 2.0 spending analytics in dark mode"></a>
-        <a href="assets/images/projects/lifesync-4.webp"><img src="assets/images/projects/lifesync-4.webp" width="405" height="900" loading="lazy" alt="LifeSync 2.0 settings in dark mode"></a>
+      <div class="cards">
+        <article>
+          <div class="frames">
+            <p>Real footage</p>
+            <img src="assets/images/projects/vrhythm-1-original.webp" width="122" height="68" loading="lazy" alt="Real piano frame 1">
+            <img src="assets/images/projects/vrhythm-2-original.webp" width="122" height="68" loading="lazy" alt="Real piano frame 2">
+            <img src="assets/images/projects/vrhythm-3-original.webp" width="122" height="68" loading="lazy" alt="Real piano frame 3">
+            <p>Model’s version</p>
+            <img src="assets/images/projects/vrhythm-1-generated.webp" width="122" height="68" loading="lazy" alt="The model’s version of frame 1">
+            <img src="assets/images/projects/vrhythm-2-generated.webp" width="122" height="68" loading="lazy" alt="The model’s version of frame 2">
+            <img src="assets/images/projects/vrhythm-3-generated.webp" width="122" height="68" loading="lazy" alt="The model’s version of frame 3">
+          </div>
+          <div>
+            <h3>VRhythm</h3>
+            <p>A generative model that draws realistic frames of a piano performance from MIDI input. It learns from video of real performances, then generates frames that match each note.</p>
+            <p class="tech">Conditional Variational Autoencoder (CVAE), MIDI</p>
+            <a class="source" href="https://github.com/Isbah-23/VRhythm" target="_blank" rel="noopener">VRhythm on GitHub</a>
+          </div>
+        </article>
+
+        <article>
+          <div class="chat" role="img" aria-label="The chatbot takes a question, finds the five closest passages and answers from them">
+            <p class="ask">What is the penalty for copyright infringement?</p>
+            <div class="found"><span>5 closest passages</span><i style="width:92%"></i><i style="width:100%"></i><i style="width:78%"></i><i style="width:96%"></i><i style="width:64%"></i></div>
+            <p class="reply">Fines and imprisonment<span>With a confidence score</span></p>
+          </div>
+          <div>
+            <h3>RAG Legal Chatbot</h3>
+            <p>A chatbot that answers questions about Pakistani law and the constitution. It finds the closest passages and answers from them. I built the question-answering pipeline and text cleaning, in a team of five.</p>
+            <p class="tech">Python, Hugging Face Transformers, spaCy, scikit-learn, Tesseract</p>
+            <a class="source" href="https://github.com/Ali-Awais-Safdar/RAG-Chatbot-Pakistani-Law-Constitution" target="_blank" rel="noopener">Law chatbot on GitHub</a>
+          </div>
+        </article>
+
+        <article>
+          <div class="phones">
+              <a href="assets/images/projects/lifesync-1.webp"><img src="assets/images/projects/lifesync-1.webp" width="405" height="900" loading="lazy" alt="LifeSync 2.0 home screen with monthly spending and today’s tasks"></a>
+              <a href="assets/images/projects/lifesync-2.webp"><img src="assets/images/projects/lifesync-2.webp" width="405" height="900" loading="lazy" alt="LifeSync 2.0 budget with income, spending and expenses by day"></a>
+              <a href="assets/images/projects/lifesync-3.webp"><img src="assets/images/projects/lifesync-3.webp" width="405" height="900" loading="lazy" alt="LifeSync 2.0 spending analytics in dark mode"></a>
+              <a href="assets/images/projects/lifesync-4.webp"><img src="assets/images/projects/lifesync-4.webp" width="405" height="900" loading="lazy" alt="LifeSync 2.0 settings in dark mode"></a>
+          </div>
+          <div>
+            <h3>LifeSync 2.0</h3>
+            <p>An Android app for tasks, budget and a journal, first built in a team of two. Version 2.0 is a complete redesign with spending analytics, live sync and home-screen widgets.</p>
+            <p class="tech">Java, Material 3, Firebase, Python, scikit-learn</p>
+            <a class="source" href="https://github.com/Rafay-Chohan/LifeSync" target="_blank" rel="noopener">LifeSync on GitHub</a>
+          </div>
+        </article>
+
+        <article>
+          <div class="shots">
+            <a href="assets/images/projects/arrow-1-1600.webp"><img src="assets/images/projects/arrow-1-800.webp" srcset="assets/images/projects/arrow-1-800.webp 800w, assets/images/projects/arrow-1-1600.webp 1600w" sizes="(min-width: 800px) 580px, 92vw" width="1600" height="1067" loading="lazy" alt="Arrow Rebound gameplay with level cleared and game over screens"></a>
+            <a href="assets/images/projects/arrow-2-1600.webp"><img src="assets/images/projects/arrow-2-800.webp" srcset="assets/images/projects/arrow-2-800.webp 800w, assets/images/projects/arrow-2-1600.webp 1600w" sizes="(min-width: 800px) 290px, 46vw" width="1600" height="1067" loading="lazy" alt="Arrow Rebound splash screen and main menu"></a>
+            <a href="assets/images/projects/arrow-3-1600.webp"><img src="assets/images/projects/arrow-3-800.webp" srcset="assets/images/projects/arrow-3-800.webp 800w, assets/images/projects/arrow-3-1600.webp 1600w" sizes="(min-width: 800px) 290px, 46vw" width="1600" height="1067" loading="lazy" alt="Arrow Rebound level select and two levels"></a>
+          </div>
+          <div>
+            <h3>Arrow Rebound</h3>
+            <p>A 2D mobile game built around ricocheting arrows. I built the ricochet mechanics and optimised performance.</p>
+            <p class="tech">Unity, C#</p>
+            <a class="source" href="https://github.com/zophiel27/Jame-Gam" target="_blank" rel="noopener">Arrow Rebound on GitHub</a>
+          </div>
+        </article>
       </div>
-    </section>
-
-    <section class="band others" aria-label="More projects">
-      <article>
-        <div class="shots">
-          <a href="assets/images/projects/arrow-1-1600.webp"><img src="assets/images/projects/arrow-1-800.webp" srcset="assets/images/projects/arrow-1-800.webp 800w, assets/images/projects/arrow-1-1600.webp 1600w" sizes="(min-width: 820px) 576px, 90vw" width="1600" height="1067" loading="lazy" alt="Arrow Rebound gameplay with level cleared and game over screens"></a>
-          <a href="assets/images/projects/arrow-2-1600.webp"><img src="assets/images/projects/arrow-2-800.webp" srcset="assets/images/projects/arrow-2-800.webp 800w, assets/images/projects/arrow-2-1600.webp 1600w" sizes="(min-width: 820px) 284px, 45vw" width="1600" height="1067" loading="lazy" alt="Arrow Rebound splash screen and main menu"></a>
-          <a href="assets/images/projects/arrow-3-1600.webp"><img src="assets/images/projects/arrow-3-800.webp" srcset="assets/images/projects/arrow-3-800.webp 800w, assets/images/projects/arrow-3-1600.webp 1600w" sizes="(min-width: 820px) 284px, 45vw" width="1600" height="1067" loading="lazy" alt="Arrow Rebound level select and two levels"></a>
-        </div>
-        <div>
-          <h3>Arrow Rebound</h3>
-          <p class="soft">June to August 2024</p>
-          <p>A 2D mobile game built around ricocheting arrows. I built the ricochet mechanics and optimised performance.</p>
-          <p class="tech">Unity, C#</p>
-        </div>
-      </article>
-
-      <article>
-        <div class="frames">
-          <p>Real footage</p><p>Model’s version</p>
-          <img src="assets/images/projects/vrhythm-1-original.webp" width="122" height="68" loading="lazy" alt="Real piano frame 1"><img src="assets/images/projects/vrhythm-1-generated.webp" width="122" height="68" loading="lazy" alt="The model’s version of frame 1">
-          <img src="assets/images/projects/vrhythm-2-original.webp" width="122" height="68" loading="lazy" alt="Real piano frame 2"><img src="assets/images/projects/vrhythm-2-generated.webp" width="122" height="68" loading="lazy" alt="The model’s version of frame 2">
-          <img src="assets/images/projects/vrhythm-3-original.webp" width="122" height="68" loading="lazy" alt="Real piano frame 3"><img src="assets/images/projects/vrhythm-3-generated.webp" width="122" height="68" loading="lazy" alt="The model’s version of frame 3">
-        </div>
-        <div>
-          <h3>VRhythm</h3>
-          <p class="soft">FAST NUCES, September to November 2024</p>
-          <p>A generative model that draws realistic frames of a piano performance from MIDI input, using a Conditional Variational Autoencoder (CVAE).</p>
-          <a class="source" href="https://github.com/Isbah-23/VRhythm" target="_blank" rel="noopener">VRhythm on GitHub</a>
-        </div>
-      </article>
     </section>
 
     <section class="band facts" aria-label="Skills and education">
